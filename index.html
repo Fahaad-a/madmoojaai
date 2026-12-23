@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَدموجة AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100b1d;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding:22px;
+}
+header{text-align:center;margin:35px 0}
+h1{color:#e6bd62;font-size:36px}
+header p{color:#bbb}
+.card{
+ background:#1d1630;
+ border:1px solid #44345e;
+ border-radius:18px;
+ padding:20px;
+ margin:18px 0;
+}
+h2{color:#e6bd62;font-size:20px}
+button{
+ background:#e6bd62;
+ color:#160f23;
+ border:0;
+ border-radius:12px;
+ padding:14px;
+ font-weight:bold;
+ width:100%;
+ font-size:16px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ border-radius:10px;
+ border:1px solid #55456e;
+ background:#100b1d;
+ color:white;
+ font-size:16px;
+}
+.status{color:#a9e6b0;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>مَدموجة AI</h1>
+<p>المساعد الذكي لصناعة بنك الأسئلة</p>
+</header>
+
+<div class="card">
+<h2>محرك الذكاء الاصطناعي</h2>
+<p id="engine">لم يتم ربط النموذج بعد</p>
+<p class="status">الهدف: تشغيل محلي دون إنترنت</p>
+</div>
+
+<div class="card">
+<h2>إنشاء الأسئلة</h2>
+<label>الفئة</label>
+<input id="category" placeholder="مثلاً: معلومات عامة">
+
+<label>عدد الأسئلة</label>
+<input id="count" type="number" value="5" min="1" max="20">
+
+<label>المستوى</label>
+<select id="level">
+<option value="easy">سهل</option>
+<option value="medium">متوسط</option>
+<option value="hard">صعب</option>
+</select>
+
+<button onclick="testApp()">اختبار البرنامج</button>
+<p id="result"></p>
+</div>
+
+<script>
+function testApp(){
+ const category=document.getElementById("category").value.trim();
+ const count=Number(document.getElementById("count").value);
+ const level=document.getElementById("level").value;
+ const result=document.getElementById("result");
+
+ if(!category){
+  result.textContent="اكتب اسم الفئة أولاً";
+  return;
+ }
+ if(!Number.isInteger(count)||count<1||count>20){
+  result.textContent="اختر عددًا من 1 إلى 20";
+  return;
+ }
+ result.textContent="تم استلام طلب إنشاء "+count+
+ " أسئلة في فئة "+category+" بمستوى "+level+
+ ". محرك الذكاء الاصطناعي لم يُربط بعد.";
+}
+</script>
+
+</body>
+</html>
